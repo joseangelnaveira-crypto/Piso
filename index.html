@@ -1154,8 +1154,10 @@ function actualizar() { rehacer(); panelSel(); guardar(); }
 // ---- cámara ----
 const yo = { x: 3.1, y: 5.1, yaw: 30 * Math.PI / 180, pitch: -0.08, ojos: 1.6 };
 const orbita = { a: 0, e: 1.05, dist: 13, cx: 3.7, cy: 5.7 };
-let modo = 'paseo';
+let modo = 'paseo', acercar = 0; // acercar: ajuste de la rueda sobre el campo de visión
 
+// A pie se usa un gran angular; en vertical (móvil) hace falta aún más para ver a los lados
+const angulo = () => modo === 'paseo' ? Math.max(40, Math.min(112, (camara.aspect < 1 ? 100 : 86) + acercar)) : 72;
 function irA(r) {
   if (visita) parar();
   yo.x = r.v[0]; yo.y = r.v[1]; yo.yaw = -r.v[2] * Math.PI / 180; yo.pitch = r.v[3] ?? -0.1;
@@ -1164,6 +1166,7 @@ function irA(r) {
 }
 function cambiarModo(m) {
   modo = m;
+  camara.fov = angulo(); camara.updateProjectionMatrix();
   techo.visible = ext.visible = m === 'paseo';
   peana.visible = m !== 'paseo';
   sombras();
@@ -1393,7 +1396,7 @@ lienzo.addEventListener('pointerup', soltar);
 lienzo.addEventListener('pointercancel', soltar);
 lienzo.addEventListener('wheel', e => {
   e.preventDefault();
-  if (modo === 'paseo') { camara.fov = Math.max(40, Math.min(95, camara.fov + e.deltaY * 0.03)); camara.updateProjectionMatrix(); }
+  if (modo === 'paseo') { acercar = Math.max(-45, Math.min(18, acercar + e.deltaY * 0.03)); medir(); }
   else orbita.dist = Math.max(4, Math.min(30, orbita.dist * (1 + e.deltaY * 0.001)));
 }, { passive: false });
 
@@ -1563,6 +1566,7 @@ function pintar(dt) {
 function medir() {
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   renderer.setSize(w, h, false); camara.aspect = w / h;
+  camara.fov = angulo();
   // en móvil el panel tapa la parte baja: subimos la imagen
   if (editando && w <= 640) camara.setViewOffset(w, h, 0, h * 0.2, w, h); else camara.clearViewOffset();
   camara.updateProjectionMatrix();
