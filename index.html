@@ -127,7 +127,7 @@ const MUROS = [
 ];
 
 // Pilares / bajantes: [x, y, ancho, fondo]
-const PILARES = [[3.775, 11.45, 0.46, 0.34]];
+const PILARES = [[3.775, 11.45, 0.46, 0.34], [3.98, 1.03, 0.22, 0.28]];
 
 // Puertas: b = bisagra, f = extremo con la hoja cerrada, a = hacia dónde abre
 const PUERTAS = [
@@ -144,7 +144,7 @@ const PUERTAS = [
 
 // Ventanas: centro, ancho, alféizar y alto
 const VENTANAS = [
-  { n: 'V1', x: 1.98, y: -0.1, w: 3.75, s: 0.15, h: 2.1, hojas: 4, travesano: 0.85 },
+  { n: 'V1', x: 1.98, y: -0.1, w: 3.6, s: 0.1, h: 2.1, hojas: 3, travesano: 0.9, grueso: 0.085 },
   { n: 'V2', x: 6.12, y: 0.9, w: 1.25, s: 0.95, h: 1.2, hojas: 2 },
   { n: 'V3', x: 5.32, y: 11.525, w: 2.0, s: 0.95, h: 1.2, hojas: 2 },
   { n: 'V4', x: 2.08, y: 11.525, w: 1.22, s: 1.05, h: 1.1, hojas: 2 },
@@ -160,7 +160,7 @@ const ESTANCIAS = [
   { n: 'Baño', suelo: 'baldosa', p: [[5.07,5.18],[7.24,5.18],[6.91,7.48],[5.07,7.48]], v: [5.4, 6.0, 142, -0.28], cierra: 'Baño' },
   { n: 'Cocina', suelo: 'baldosa', p: [[1.72,7.21],[2.75,7.21],[2.75,11.4],[0.78,11.4],[0.78,8.15],[1.72,8.15]], v: [2.45, 7.65, 203, -0.22] },
   { n: 'Aseo', suelo: 'baldosa', p: [[2.8,7.26],[4,7.26],[4,9.2],[2.8,9.2]], v: [3.6, 7.45, 195, -0.45] },
-  { n: 'Lavadero', suelo: 'baldosa', p: [[2.8,9.66],[4,9.66],[4,11.4],[2.8,11.4]], v: [3.0, 9.9, 128, -0.2], cierra: 'Lavadero' },
+  { n: 'Lavadero', suelo: 'baldosa', p: [[2.8,9.66],[4,9.66],[4,11.4],[2.8,11.4]], v: [2.98, 11.2, 48, -0.28], cierra: 'Lavadero' },
   { n: 'Dormitorio 3', suelo: 'madera', p: [[4.1,7.26],[5.01,7.26],[5.01,7.58],[6.9,7.58],[6.52,11.4],[4.1,11.4]], v: [4.5, 7.8, 165] },
 ];
 
@@ -192,7 +192,7 @@ const CATALOGO = {
   muebleAlto: [1.0, 0.35, 0.7, '#f4f3f0', 1.5, 'Mueble alto'],
   vitro: [0.58, 0.52, 0.015, '#111214', 0.9, 'Vitrocerámica'],
   fregadero: [0.5, 0.8, 0.22, '#b9c0c4', 0.9, 'Fregadero'],
-  frigorifico: [0.6, 0.62, 1.85, '#a4a9ae', 0, 'Frigorífico'],
+  frigorifico: [0.6, 0.62, 1.95, '#969ca2', 0, 'Frigorífico'],
   lavadora: [0.6, 0.55, 0.85, '#f5f6f7', 0, 'Lavadora'],
   lavabo: [0.55, 0.42, 0.88, '#fbfbf9', 0, 'Lavabo'],
   inodoro: [0.38, 0.66, 0.78, '#fbfbf9', 0, 'Inodoro'],
@@ -246,9 +246,9 @@ const MUEBLES_INICIALES = [
   mueble('cama', 5.65, 10.3, 96, { w: 0.9, c: '#c28a7d' }), mueble('escritorio', 4.42, 9.2, -90),
   mueble('silla', 4.95, 9.2, 90), mueble('armario', 5.94, 7.88, 0),
   mueble('encimera', 1.08, 9.45, -90, { w: 2.6 }), mueble('frigorifico', 1.1, 11.07, -90),
-  mueble('vitro', 1.08, 8.75, -90), mueble('horno', 1.095, 8.75, -90), mueble('campana', 1.005, 8.75, -90),
+  mueble('vitro', 1.08, 8.75, -90, { w: 0.75 }), mueble('horno', 1.095, 8.75, -90), mueble('campana', 1.01, 8.75, -90, { w: 0.9, d: 0.5 }),
   mueble('fregadero', 1.08, 9.9, 0, { w: 0.45, d: 0.75 }),
-  mueble('muebleAlto', 0.96, 9.95, -90, { w: 1.6 }), mueble('microondas', 1.03, 10.45, -90), mueble('frutero', 1.14, 9.38, 0, { w: 0.24, d: 0.24 }), mueble('hervidor', 0.95, 9.18, -90),
+  mueble('muebleAlto', 0.96, 10.0, -90, { w: 1.5, h: 0.82, e: 1.47 }), mueble('microondas', 1.03, 10.45, -90), mueble('frutero', 1.14, 9.38, 0, { w: 0.24, d: 0.24 }), mueble('hervidor', 0.95, 9.18, -90),
   mueble('radiador', 2.66, 8.35, 90, { w: 0.5, h: 0.7 }),
   mueble('interruptor', 2.1, 5.707, 0), mueble('interruptor', 2.35, 5.593, 180), mueble('interruptor', 5.014, 5.4, 90),
   mueble('interruptor', 4.106, 7.55, -90), mueble('interruptor', 1.776, 7.0, -90),
@@ -259,14 +259,15 @@ const MUEBLES_INICIALES = [
   mueble('vajilla', 2.0, 0.95),
   mueble('portatil', 4.45, 2.3, -90, { }), mueble('portatil', 4.4, 9.2, -90),
   mueble('planta', 7.2, 1.28, 0, { w: 0.28, d: 0.28, h: 0.75 }), mueble('libros', 7.04, 3.78, 20, { w: 0.2, d: 0.14, h: 0.06, e: 0.5 }),
-  mueble('aro', 5.17, 5.76, -90, { w: 0.14, h: 0.34 }),
+  mueble('aro', 5.17, 5.76, -90, { w: 0.14, h: 0.34 }), mueble('radiador', 7.0, 6.68, 98, { w: 0.34, h: 0.65, e: 0.12 }),
+  mueble('enchufe', 6.15, 5.2, 0, { e: 1.08 }),
   mueble('lavadora', 3.68, 10.05, 90), mueble('caldera', 3.84, 10.05, 90),
-  mueble('estanteBlanco', 3.82, 10.9, 90),
-  mueble('radiador', 1.98, 0.07, 0, { w: 1.7, h: 0.38, e: 0.1 }), mueble('radiador', 5.3, 1.07, 0, { w: 0.6 }), mueble('radiador', 5.32, 11.34, 180, { w: 1.0 }),
+  mueble('estanteBlanco', 3.82, 10.9, 90, { h: 2.3 }),
+  mueble('radiador', 1.98, 0.09, 0, { w: 1.25, h: 0.34, e: 0.12 }), mueble('radiador', 5.3, 1.07, 0, { w: 0.6 }), mueble('radiador', 5.32, 11.34, 180, { w: 1.0 }),
   mueble('lamparita', 7.2, 1.65), mueble('lamparita', 7.04, 3.85),
   mueble('toallero', 5.17, 5.5, -90), mueble('alfombra', 6.1, 6.45, 0, { w: 0.7, d: 0.42, c: '#8f8a84' }),
   mueble('aplique', 5.65, 5.25, 0), mueble('aplique', 2.87, 7.85, -90),
-  mueble('lavabo', 3.03, 7.85, -90), mueble('espejo', 2.82, 7.85, -90),
+  mueble('lavabo', 3.03, 7.85, -90), mueble('espejo', 2.82, 7.85, -90, { w: 0.55, h: 1.0, e: 1.0 }),
   mueble('inodoro', 3.45, 8.86, 180),
   mueble('cortina', 0.3, 0.09), mueble('cortina', 3.66, 0.09),
   mueble('cortina', 5.38, 1.09, 0, { w: 0.4 }), mueble('cortina', 6.88, 1.09, 0, { w: 0.4 }),
@@ -275,7 +276,7 @@ const MUEBLES_INICIALES = [
   mueble('cuadro', 6.6, 10.3, 96, { w: 0.6, h: 0.5, c: '#d9a441' }),
   mueble('libros', 1.6, 2.5, 75), mueble('jarron', 2.0, 0.95, 0),
   mueble('ducha', 6.02, 7.095, 180), mueble('lavabo', 5.65, 5.4, 0, { w: 0.65, c: '#7e2a22' }),
-  mueble('espejo', 5.65, 5.2, 0), mueble('inodoro', 6.78, 5.65, 90),
+  mueble('espejo', 5.65, 5.2, 0, { w: 0.75, h: 0.78 }), mueble('inodoro', 6.78, 5.65, 90),
   mueble('bide', 6.73, 6.35, 90),
 ];
 
@@ -314,12 +315,15 @@ function piezas(m) {
       caja(0, -0.02, 0, w, d - 0.04, h, '#2e2420');
       for (const i of [-1, 1]) caja(i * (w / 2 - 0.02), d / 2 - 0.03, 0, 0.04, 0.06, h);
       for (const z of [0, h - 0.05]) caja(0, d / 2 - 0.03, z, w, 0.06, 0.05);
-      for (let i = 0; i < 3; i++) {
-        const x = -hueco / 2 + a * (i + 0.5), y = d / 2 - (i === 1 ? 0.012 : 0.03);
-        caja(x, y, 0.05, a, 0.014, h - 0.1, i === 1 ? '#eeede8' : '#3a2c25');
-        for (const k of [-1, 1]) caja(x + k * (a / 2 - 0.012), y + 0.004, 0.05, 0.022, 0.016, h - 0.1);
-        caja(x + (i === 2 ? -1 : 1) * (a / 2 - 0.055), y + 0.01, h * 0.42, 0.018, 0.006, 0.22, met);
-      }
+      let x0 = -hueco / 2;
+      [0.28, 0.44, 0.28].forEach((parte, i) => {
+        const an = hueco * parte, x = x0 + an / 2, y = d / 2 - (i === 1 ? 0.012 : 0.03);
+        x0 += an;
+        caja(x, y, 0.05, an, 0.014, h - 0.1, i === 1 ? '#e8ebe9' : '#33241d');
+        if (i === 1) P[P.length - 1].k = 'ceramica';
+        else for (const z of [0.55, 1.45, 1.9]) caja(x, y + 0.008, z, an - 0.04, 0.004, 0.025, '#5a3f2e');
+        for (const k of [-1, 1]) caja(x + k * (an / 2 - 0.012), y + 0.006, 0.05, 0.024, 0.018, h - 0.1);
+      });
       break;
     }
     case 'encimera': case 'muebleAlto': case 'mesilla': case 'muebleTv': {
@@ -348,28 +352,52 @@ function piezas(m) {
       break;
     case 'fregadero':
       caja(0, 0, 0.001, w, d, 0.012); caja(0, d * 0.18, 0.013, w - 0.12, d * 0.45, 0.003, '#6d747a');
-      cil(-w / 2 + 0.05, d * 0.18, 0, 0.035, 0.035, h, met); caja(-w / 2 + 0.13, d * 0.18, h - 0.03, 0.18, 0.03, 0.03, met);
+      cil(-w / 2 + 0.05, d * 0.18, 0, 0.04, 0.04, h + 0.08, met);
+      for (const [x, z] of [[0.07, 0.09], [0.1, 0.12], [0.14, 0.13], [0.18, 0.12], [0.21, 0.09]]) caja(-w / 2 + x, d * 0.18, h + z - 0.03, 0.05, 0.025, 0.025, met);
+      caja(-w / 2 + 0.22, d * 0.18, h, 0.025, 0.025, 0.07, met);
       break;
     case 'frigorifico':
-      caja(0, -0.01, 0, w, d - 0.02, h); caja(0, d / 2 - 0.01, 0.03, w - 0.01, 0.02, h * 0.38);
-      caja(0, d / 2 - 0.01, h * 0.42, w - 0.01, 0.02, h * 0.56);
-      caja(w / 2 - 0.07, d / 2 + 0.01, h * 0.5, 0.02, 0.025, 0.4, met); break;
+      caja(0, -0.02, 0, w, d - 0.04, h, '#7f848a'); P[P.length - 1].k = 'inox';
+      for (const [z, al] of [[0.03, h * 0.4], [h * 0.44, h * 0.55]]) { caja(0, d / 2 - 0.02, z, w - 0.006, 0.04, al); P[P.length - 1].k = 'inox'; }
+      caja(w / 2 - 0.07, d / 2 + 0.022, h * 0.47, 0.025, 0.03, h * 0.28, met); caja(w / 2 - 0.07, d / 2 + 0.022, h * 0.2, 0.025, 0.03, h * 0.2, met);
+      caja(0, d / 2 + 0.002, h * 0.9, 0.2, 0.006, 0.045, '#15171a'); P[P.length - 1].k = 'brillante';
+      break;
     case 'lavadora':
-      caja(0, 0, 0, w, d, h); cil(0, d / 2 - 0.02, h * 0.2, w * 0.6, 0.06, h * 0.5, '#5d6b78');
-      caja(0, d / 2, h * 0.82, w * 0.85, 0.008, h * 0.1, '#c4c9cd'); break;
-    case 'lavabo':
-      caja(0, -0.02, 0.32, w - 0.04, d - 0.06, h - 0.46, '#35241d'); P[P.length - 1].k = 'madera';
-      caja(0, d / 2 - 0.045, h - 0.28, w * 0.45, 0.012, 0.015, met);
-      caja(0, 0, h - 0.14, w, d, 0.14);
-      cil(0, 0.03, h, w * 0.7, d * 0.62, 0.003, c === '#fbfbf9' ? '#d5dde0' : '#5a1b16');
-      cil(0, -d / 2 + 0.05, h, 0.035, 0.035, 0.15, met); caja(0, -d / 2 + 0.1, h + 0.13, 0.025, 0.11, 0.025, met);
-      cil(w * 0.38, -d / 2 + 0.07, h, 0.055, 0.055, 0.12, '#8fb3ad'); cil(w * 0.38, -d / 2 + 0.07, h + 0.12, 0.018, 0.018, 0.045, met); break;
+      caja(0, 0, 0, w, d, h);
+      cil(0, d / 2 - 0.015, h * 0.13, w * 0.72, 0.05, h * 0.58, '#17191d'); P[P.length - 1].esf = true;
+      cil(0, d / 2 + 0.004, h * 0.22, w * 0.45, 0.03, h * 0.4, '#3a4650'); P[P.length - 1].esf = true;
+      caja(0, d / 2, h * 0.8, w * 0.92, 0.008, h * 0.15, '#1b1d21');
+      break;
+    case 'lavabo': {
+      const blanco = c === '#fbfbf9';
+      caja(0, -0.02, 0.28, w - (blanco ? 0.06 : 0), d - 0.05, h - 0.4, '#2c1e19'); P[P.length - 1].k = 'madera';
+      caja(0, d / 2 - 0.042, h - 0.24, w * 0.4, 0.012, 0.016, met);
+      if (blanco) {
+        caja(0, 0, h - 0.12, w, d, 0.13); P[P.length - 1].radio = 0.02;
+        caja(0, 0.035, h + 0.01, w - 0.09, d - 0.14, 0.003, '#dfe6e8');
+      } else {
+        caja(0, 0, h - 0.12, w + 0.01, d, 0.07); P[P.length - 1].k = 'ceramica';
+        caja(0, 0.04, h - 0.05, w * 0.68, d * 0.62, 0.003, '#4e1712'); P[P.length - 1].k = 'ceramica';
+      }
+      const base = blanco ? h + 0.01 : h - 0.05;
+      caja(0, -d / 2 + 0.055, base, 0.045, 0.045, 0.14, met); caja(0, -d / 2 + 0.11, base + 0.115, 0.04, 0.12, 0.025, met);
+      caja(0, -d / 2 + 0.055, base + 0.14, 0.03, 0.08, 0.012, met);
+      cil(w * 0.4, -d / 2 + 0.07, base, 0.05, 0.05, 0.11, '#8fb3ad');
+      break;
+    }
     case 'inodoro':
-      caja(0, -d / 2 + 0.09, 0.38, w, 0.18, h - 0.38); cil(0, 0.07, 0, w * 0.65, d * 0.55, 0.28);
-      cil(0, 0.08, 0.28, w, d * 0.75, 0.13); cil(0, 0.08, 0.41, w * 0.92, d * 0.7, 0.02, '#e6e6e2'); break;
+      caja(0, -d / 2 + 0.09, 0.4, w, 0.17, h - 0.4); P[P.length - 1].radio = 0.025;
+      caja(0, -d / 2 + 0.09, h, 0.07, 0.04, 0.008, met);
+      caja(0, 0.02, 0, w * 0.78, d * 0.68, 0.3); P[P.length - 1].radio = 0.07;
+      caja(0, 0.08, 0.28, w, d * 0.74, 0.12); P[P.length - 1].radio = 0.055;
+      caja(0, 0.08, 0.4, w * 0.96, d * 0.72, 0.03, '#f1f1ee'); P[P.length - 1].radio = 0.012;
+      break;
     case 'bide':
-      cil(0, 0, 0, w * 0.65, d * 0.65, h - 0.12); cil(0, 0, h - 0.12, w, d, 0.12);
-      cil(0, 0.03, h, w * 0.65, d * 0.65, 0.003, '#d5dde0'); break;
+      caja(0, -0.03, 0, w * 0.75, d * 0.65, h - 0.12); P[P.length - 1].radio = 0.07;
+      caja(0, 0, h - 0.13, w, d, 0.13); P[P.length - 1].radio = 0.055;
+      caja(0, 0.05, h, w * 0.7, d * 0.6, 0.003, '#d5dde0');
+      caja(0, -d / 2 + 0.07, h, 0.035, 0.035, 0.09, met); caja(0, -d / 2 + 0.11, h + 0.07, 0.03, 0.09, 0.02, met);
+      break;
     case 'banera':
       for (const j of [-1, 1]) caja(0, j * (d / 2 - 0.035), 0, w, 0.07, h);
       for (const i of [-1, 1]) caja(i * (w / 2 - 0.05), 0, 0, 0.1, d - 0.14, h);
@@ -414,7 +442,7 @@ function piezas(m) {
       const k = nombre => { P[P.length - 1].k = nombre; };
       caja(0, 0, 0, w, d, 0.045); k('ceramica');
       caja(w * 0.3, 0, 0.045, 0.34, 0.09, 0.004, met);
-      caja(0, -d / 2 + 0.006, 0.045, w, 0.012, h - 0.05, '#bd3a28'); k('azulejo');
+      caja(0, -d / 2 + 0.006, 0.045, w, 0.012, h - 0.05, '#bd3a28'); k('azulejoRojo');
       // mampara fija
       caja(x0 + panel / 2, d / 2 - 0.02, 0.05, panel, 0.01, 1.98, vidrio, 0.18);
       caja(x0 + panel, d / 2 - 0.02, 0.045, 0.022, 0.022, 2.0, met);
@@ -427,6 +455,8 @@ function piezas(m) {
       caja(gx, gy + 0.13, 2.11, 0.022, 0.28, 0.022, met);
       cil(gx, gy + 0.27, 2.085, 0.24, 0.24, 0.025, met);
       cil(gx + 0.12, gy + 0.025, 1.28, 0.05, 0.05, 0.16, met);
+      caja(gx + 0.12, gy + 0.07, 1.42, 0.09, 0.05, 0.035, met);
+      cil(gx - 0.1, gy + 0.045, 0.9, 0.11, 0.09, 0.12, '#d2423c'); P[P.length - 1].esf = true;
       // botes
       caja(w / 2 - 0.35, -d / 2 + 0.06, 1.1, 0.34, 0.1, 0.015, met);
       cil(w / 2 - 0.43, -d / 2 + 0.06, 1.115, 0.065, 0.065, 0.19, '#4f7f88');
@@ -443,11 +473,14 @@ function piezas(m) {
       const n = Math.max(4, Math.round(w / 0.08)), a = w / n;
       for (let i = 0; i < n; i++) caja(-w / 2 + a * (i + 0.5), 0, 0, a - 0.012, d, h);
       for (const z of [0.05, h - 0.09]) caja(0, -0.01, z, w, d * 0.4, 0.04);
+      if (m.e < 0.13) for (const i of [-1, 1]) caja(i * (w / 2 - 0.12), 0, -m.e, 0.03, 0.05, m.e, met);
       break;
     }
     case 'campana':
-      for (let i = 0; i < 6; i++) { const q = i / 6, an = w - (w - 0.26) * q, fo = d - (d - 0.24) * q; caja(0, -d / 2 + fo / 2, i ? 0.05 + (i - 1) * 0.03 : 0, an, fo, i ? 0.03 : 0.05); P[P.length - 1].k = 'inox'; }
-      caja(0, -d / 2 + 0.12, 0.2, 0.26, 0.24, h - 0.2); P[P.length - 1].k = 'inox';
+      caja(0, 0, 0, w, d, 0.055); P[P.length - 1].k = 'inox';
+      caja(0, -0.02, 0.055, w * 0.7, d * 0.75, 0.03); P[P.length - 1].k = 'inox';
+      caja(0, -d / 2 + 0.14, 0.085, 0.32, 0.26, h - 0.085); P[P.length - 1].k = 'inox';
+      for (let i = -2; i <= 2; i++) caja(i * 0.035, d / 2, 0.018, 0.018, 0.006, 0.018, '#25272a');
       break;
     case 'horno':
       caja(0, -0.01, 0, w, d - 0.02, h, '#b9bec2'); P[P.length - 1].k = 'inox';
@@ -465,7 +498,7 @@ function piezas(m) {
       break;
     case 'caldera':
       caja(0, 0, 0.08, w, d, h - 0.08); caja(0, d / 2, 0.14, w * 0.5, 0.006, 0.09, '#3a3f45');
-      for (const i of [-1, 0, 1]) cil(i * w * 0.25, 0, 0, 0.03, 0.03, 0.08, met);
+      for (const i of [-1, 0, 1]) { cil(i * w * 0.25, 0, 0, 0.03, 0.03, 0.08, met); cil(i * w * 0.22, 0, h, 0.05, 0.05, 0.18, i ? '#d9dcdf' : '#8d9296'); }
       break;
     case 'aplique':
       for (const i of [-1, 1]) {
@@ -718,6 +751,7 @@ function crearRealismo(renderer) {
   });
   const gres = baldosas(2, '#98958f');   // 1,2 m -> losas de 60 cm
   const azulejo = baldosas(4, '#b5b2ac'); // 1,2 m -> azulejos de 30 cm
+  const azulejoFino = baldosas(4, '#a8a6a2'); azulejoFino.repeat.set(4, 4);
   const maderaMueble = lienzoTex(256, (g, s) => { g.fillStyle = gris(240); g.fillRect(0, 0, s, s); g.globalAlpha = 0.55; veta(g, 0, 0, s, s); });
   const tela = lienzoTex(256, (g, s) => { g.fillStyle = gris(232); g.fillRect(0, 0, s, s); ruido(g, s, 14000, 190, 255); }, 3);
   const piedra = lienzoTex(256, (g, s) => { g.fillStyle = gris(220); g.fillRect(0, 0, s, s); ruido(g, s, 3500, 110, 255, 2); }, 2);
@@ -741,6 +775,7 @@ function crearRealismo(renderer) {
     metal: { roughness: 0.22, metalness: 0.9, envMap: entorno },
     inox: { roughness: 0.35, metalness: 0.65, envMap: entorno },
     brillante: { roughness: 0.08, metalness: 0.2, envMap: entorno, envMapIntensity: 0.5 },
+    azulejoRojo: { roughness: 0.08, map: azulejoFino, envMap: entorno, envMapIntensity: 0.4 },
     azulejo: { roughness: 0.1, map: azulejo, envMap: entorno, envMapIntensity: 0.35 },
     espejo: { roughness: 0.02, metalness: 1, envMap: entorno },
     luz: { roughness: 0.9, emissive: new THREE.Color('#8a6a35') },
@@ -1002,6 +1037,9 @@ for (const [x, y] of [[6.55, 5.6], [3.75, 7.55]]) {
   for (let i = -2; i <= 2; i++) techo.add(caja(0.16, 0.004, 0.012, matRejilla, x, ALTURA - 0.016, y + i * 0.032));
 }
 
+techo.add(caja(0.008, 0.35, 0.008, R.material('#2a2b2f', 'lacado'), 3.62, ALTURA - 0.175, 8.45));
+const bombilla = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), matLuz); bombilla.position.set(3.62, ALTURA - 0.38, 8.45); techo.add(bombilla);
+
 const ext = R.exterior(); escena.add(ext);
 const peana = caja(40, 0.1, 40, R.std({ color: R.lin('#a5a89e'), roughness: 1 }), 3.5, -0.08, 5.5); peana.receiveShadow = true; escena.add(peana);
 
@@ -1009,11 +1047,12 @@ for (const v of VENTANAS) {
   const t = tramos.find(t => Math.abs(-(v.x - t.x) * Math.sin(t.ang) + (v.y - t.y) * Math.cos(t.ang)) < 0.07 && Math.abs((v.x - t.x) * Math.cos(t.ang) + (v.y - t.y) * Math.sin(t.ang)) < t.largo / 2 + v.w);
   const ang = t ? t.ang : 0, g = new THREE.Group();
   const marco = R.material(v.n === 'V4' || v.n === 'P13' ? '#d9dadb' : '#2a2b2f', 'lacado');
-  for (let i = 0; i <= v.hojas; i++) g.add(caja(0.05, v.h, 0.07, marco, -v.w / 2 + v.w * i / v.hojas, v.s + v.h / 2, 0));
-  for (const z of [v.s + 0.025, v.s + v.h - 0.025]) g.add(caja(v.w, 0.05, 0.07, marco, 0, z, 0));
+  const gm = v.grueso || 0.05;
+  for (let i = 0; i <= v.hojas; i++) g.add(caja(gm, v.h, 0.07, marco, -v.w / 2 + v.w * i / v.hojas, v.s + v.h / 2, 0));
+  for (const z of [v.s + gm / 2, v.s + v.h - gm / 2]) g.add(caja(v.w, gm, 0.07, marco, 0, z, 0));
   if (v.n !== 'P13') g.add(caja(v.w + 0.08, 0.035, (t ? t.g : 0.2) + 0.07, R.material('#d8d3c8', 'piedra'), 0, v.s - 0.016, 0));
   for (let i = 1; i < v.hojas; i += 2) for (const s of [-1, 1]) g.add(caja(0.018, 0.13, 0.025, R.material('#c9ccce', 'metal'), -v.w / 2 + v.w * i / v.hojas - 0.045, v.s + v.h * 0.48, s * 0.045));
-  if (v.travesano) g.add(caja(v.w, 0.05, 0.07, marco, 0, v.s + v.travesano, 0));
+  if (v.travesano) g.add(caja(v.w, gm, 0.075, marco, 0, v.s + v.travesano, 0));
   sombrear(g);
   g.add(caja(v.w, v.h, 0.012, R.std({ color: R.lin('#cfe8f5'), transparent: true, opacity: 0.12, depthWrite: false, roughness: 0.05, envMap: R.entorno }), 0, v.s + v.h / 2, 0));
   g.position.set(v.x, 0, v.y); g.rotation.y = -ang; arquitectura.add(g);
@@ -1039,7 +1078,10 @@ const puertas = PUERTAS.map(p => {
     g.add(caja(w - 0.28, 1.64, 0.008, R.std({ color: R.lin('#cfe0e4'), transparent: true, opacity: 0.35, roughness: 0.15, depthWrite: false }), w / 2, 1.1, 0));
   } else g.add(caja(w - 0.035, 2.03, 0.04, hoja, w / 2, 1.018, 0));
   for (const s of [-1, 1]) {
-    if (!p.vidrio && p.n !== 'Lavadero') for (const z of [0.4, 0.8, 1.2, 1.6]) g.add(caja(w - 0.04, 0.008, 0.004, raya, w / 2, z, s * 0.021));
+    if (!p.vidrio && p.n !== 'Lavadero') {
+      for (const [z, al] of [[0.2, 0.22], [0.67, 0.14], [1.13, 0.26], [1.62, 0.16]]) g.add(caja(w - 0.036, al, 0.002, R.material('#bb8b5f', 'madera'), w / 2, z, s * 0.021));
+      for (const z of [0.4, 0.8, 1.2, 1.6]) g.add(caja(w - 0.04, 0.005, 0.004, raya, w / 2, z, s * 0.022));
+    }
     const pomo = R.material('#c9ccce', 'metal');
     g.add(caja(0.12, 0.022, 0.022, pomo, w - 0.13, 1.02, s * 0.055), caja(0.022, 0.022, 0.04, pomo, w - 0.08, 1.02, s * 0.035));
     g.add(caja(0.05, 0.05, 0.008, pomo, w - 0.08, 1.02, s * 0.025), caja(0.035, 0.055, 0.007, pomo, w - 0.08, 0.93, s * 0.024));
@@ -1080,7 +1122,7 @@ function malla(m) {
       o = espejoReal(m, p); o.position.set(p.x, p.z, p.y + p.sy / 2 + 0.002); g.add(o); continue;
     }
     if (p.cil) { o = new THREE.Mesh(p.esf ? geoEsf : geoCil, mt); o.scale.set(p.sx, p.sz, p.sy); }
-    else o = new THREE.Mesh(R.cajaRedonda(p.sx, p.sz, p.sy, acabado === 'tela' ? 0.085 : 0.008), mt);
+    else o = new THREE.Mesh(R.cajaRedonda(p.sx, p.sz, p.sy, p.radio ?? (acabado === 'tela' ? 0.085 : 0.008)), mt);
     o.position.set(p.x, p.z, p.y);
     if (m.t !== 'alfombra') o.castShadow = p.o === 1;
     o.receiveShadow = true;
@@ -1117,7 +1159,7 @@ let modo = 'paseo';
 function irA(r) {
   if (visita) parar();
   yo.x = r.v[0]; yo.y = r.v[1]; yo.yaw = -r.v[2] * Math.PI / 180; yo.pitch = r.v[3] ?? -0.1;
-  if (r.cierra) puertas[PUERTAS.findIndex(p => p.n === r.cierra)].abre = false;
+  if (r.cierra) { const p = puertas[PUERTAS.findIndex(p => p.n === r.cierra)]; p.abre = false; p.g.rotation.y = p.cerrada; sombras(); }
   if (modo !== 'paseo') cambiarModo('paseo');
 }
 function cambiarModo(m) {
