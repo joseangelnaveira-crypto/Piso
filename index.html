@@ -44,7 +44,7 @@
   <button id="bVisita">▶ Visita</button>
   <button id="bPaseo">🚶 Paseo</button>
   <button id="bMaqueta">🏠 Maqueta</button>
-  <button id="bEditar">✏️ Editar</button>
+  <button id="bEditar" hidden>✏️ Editar</button>
   <button id="bMedir">📏 Medir</button>
   <button id="bVacio">📦 Sin muebles</button>
 </div>
@@ -1153,7 +1153,7 @@ function actualizar() { rehacer(); panelSel(); guardar(); }
 
 // ---- cámara ----
 const yo = { x: 3.1, y: 5.1, yaw: 30 * Math.PI / 180, pitch: -0.08, ojos: 1.6 };
-const orbita = { a: 0, e: 1.05, dist: 15, cx: 3.7, cy: 5.7 };
+const orbita = { a: 0, e: 1.05, dist: 13, cx: 3.7, cy: 5.7 };
 let modo = 'paseo';
 
 function irA(r) {
@@ -1168,6 +1168,8 @@ function cambiarModo(m) {
   peana.visible = m !== 'paseo';
   sombras();
   document.body.dataset.modo = m;
+  $('ayuda').textContent = m === 'paseo' ? 'W A S D o flechas para andar · arrastra para mirar · clic en una puerta para abrirla o cerrarla'
+    : 'Arrastra para girar · rueda para acercar · pulsa una estancia para entrar';
   $('bPaseo').classList.toggle('activo', m === 'paseo');
   $('bMaqueta').classList.toggle('activo', m !== 'paseo');
 }
@@ -1580,7 +1582,7 @@ function cuadro(t) {
     camara.rotation.set(yo.pitch, yo.yaw, 0);
   } else {
     // en vertical el piso necesita más distancia para caber
-    const d = orbita.dist * Math.max(1, 0.85 / camara.aspect);
+    const d = orbita.dist * Math.max(1, 0.66 / camara.aspect);
     camara.position.set(orbita.cx + Math.sin(orbita.a) * Math.cos(orbita.e) * d, Math.sin(orbita.e) * d, orbita.cy + Math.cos(orbita.a) * Math.cos(orbita.e) * d);
     camara.lookAt(orbita.cx, 0, orbita.cy);
   }
@@ -1593,7 +1595,7 @@ function cuadro(t) {
   pintarMini();
   requestAnimationFrame(cuadro);
 }
-rehacer(); cambiarModo('paseo'); medir(); requestAnimationFrame(cuadro);
+rehacer(); cambiarModo('maqueta'); medir(); requestAnimationFrame(cuadro);
 })();
 </script>
 </body>
