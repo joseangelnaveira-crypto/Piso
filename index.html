@@ -41,6 +41,7 @@
 <canvas id="lienzo"></canvas>
 <canvas id="foto"></canvas>
 <div id="barra">
+  <button id="bGafas" hidden>🥽 Ver en gafas</button>
   <button id="bVisita">▶ Visita</button>
   <button id="bPaseo">🚶 Paseo</button>
   <button id="bMaqueta">🏠 Maqueta</button>
@@ -1154,7 +1155,9 @@ function malla(m) {
     const acabado = R.acabadoDe(m, p), mt = R.material(p.c, acabado, p.o);
     let o;
     if (acabado === 'espejo' && THREE.Reflector) {
-      o = espejoReal(m, p); o.position.set(p.x, p.z, p.y + p.sy / 2 + 0.002); g.add(o); continue;
+      o = espejoReal(m, p); o.position.set(p.x, p.z, p.y + p.sy / 2 + 0.002); o.visible = !renderer.xr.isPresenting;
+      const simple = new THREE.Mesh(new THREE.PlaneGeometry(p.sx, p.sz), mt); simple.position.copy(o.position); simple.visible = !o.visible;
+      o.userData.simple = simple; g.add(o, simple); continue;
     }
     if (p.cil) { o = new THREE.Mesh(p.esf ? geoEsf : geoCil, mt); o.scale.set(p.sx, p.sz, p.sy); }
     else o = new THREE.Mesh(R.cajaRedonda(p.sx, p.sz, p.sy, p.radio ?? (acabado === 'tela' ? 0.085 : 0.008)), mt);
@@ -1663,8 +1666,102 @@ function pintar(dt) {
   }
 }
 
+// ---- gafas de realidad virtual (WebXR) ----
+renderer.xr.enabled = true;
+const cuerpo = new THREE.Group(); escena.add(cuerpo); cuerpo.add(camara); // al ponerse las gafas, mover el cuerpo mueve a la persona
+const diana = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.2, 32), new THREE.MeshBasicMaterial({ color: '#ff7a00', side: THREE.DoubleSide, toneMapped: false }));
+diana.rotation.x = -Math.PI / 2; diana.visible = false; escena.add(diana);
+let colocar = false, giroListo = true, cabeza = null; // cabeza: posición y rumbo dentro del espacio de las gafas
+const mandos = [0, 1].map(i => {
+  const c = renderer.xr.getController(i);
+  const laser = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: '#ff7a00', toneMapped: false }));
+  laser.visible = false; c.add(laser); cuerpo.add(c);
+  c.addEventListener('select', () => {
+    const t = senalar(c);
+    if (t.puerta) t.puerta.abre = !t.puerta.abre;
+    else if (t.suelo) ponerCabeza(t.suelo.x, t.suelo.z);
+  });
+  return { c, laser };
+});
+function senalar(c) {
+  cuerpo.updateMatrixWorld(true);
+  rayo.ray.origin.setFromMatrixPosition(c.matrixWorld);
+  rayo.ray.direction.set(0, 0, -1).transformDirection(c.matrixWorld);
+  const hit = rayo.intersectObjects([arquitectura, grupoMuebles, ...puertas.map(p => p.g)], true).find(h => {
+    for (let o = h.object; o; o = o.parent) if (!o.visible) return false;
+    return !h.object.material.transparent;
+  });
+  if (!hit) return {};
+  for (let o = hit.object; o; o = o.parent) if (o.userData.puerta) return { puerta: o.userData.puerta, d: hit.distance };
+  return hit.point.y < 0.06 && libre(hit.point.x, hit.point.z) ? { suelo: hit.point, d: hit.distance } : { d: hit.distance };
+}
+// desplaza el cuerpo para que la cabeza quede sobre (x, y) del plano
+function ponerCabeza(x, y) {
+  const v = new THREE.Vector3(cabeza ? cabeza.x : 0, 0, cabeza ? cabeza.z : 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), cuerpo.rotation.y);
+  cuerpo.position.set(x - v.x, 0, y - v.z); yo.x = x; yo.y = y;
+}
+function cuadroGafas(dt, frame) {
+  const pose = frame && frame.getViewerPose(renderer.xr.getReferenceSpace());
+  if (pose) {
+    const q = pose.transform.orientation, frente = new THREE.Vector3(0, 0, -1).applyQuaternion(new THREE.Quaternion(q.x, q.y, q.z, q.w));
+    cabeza = { x: pose.transform.position.x, z: pose.transform.position.z, rumbo: Math.atan2(-frente.x, -frente.z) };
+    if (colocar) { colocar = false; cuerpo.rotation.y = yo.yaw - cabeza.rumbo; ponerCabeza(yo.x, yo.y); }
+    const v = new THREE.Vector3(cabeza.x, 0, cabeza.z).applyAxisAngle(new THREE.Vector3(0, 1, 0), cuerpo.rotation.y).add(cuerpo.position);
+    yo.x = v.x; yo.y = v.z; yo.yaw = cuerpo.rotation.y + cabeza.rumbo;
+  }
+  // palanca izquierda: andar hacia donde miras; palanca derecha: girar a saltos de 30°
+  let av = 0, lat = 0, giro = 0;
+  for (const f of renderer.xr.getSession().inputSources) {
+    const ejes = f.gamepad && f.gamepad.axes;
+    if (!ejes || ejes.length < 4) continue;
+    const x = Math.abs(ejes[2]) > 0.2 ? ejes[2] : 0, y = Math.abs(ejes[3]) > 0.2 ? ejes[3] : 0;
+    if (f.handedness === 'right') giro = x; else { av = -y; lat = x; }
+  }
+  if (av || lat) {
+    const x = yo.x, y = yo.y;
+    andar(av * 0.8, lat * 0.8, dt);
+    cuerpo.position.x += yo.x - x; cuerpo.position.z += yo.y - y;
+  }
+  if (Math.abs(giro) < 0.3) giroListo = true;
+  else if (giroListo && Math.abs(giro) > 0.7) {
+    giroListo = false;
+    const x = yo.x, y = yo.y;
+    cuerpo.rotation.y -= Math.sign(giro) * Math.PI / 6; ponerCabeza(x, y);
+  }
+  diana.visible = false;
+  for (const { c, laser } of mandos) {
+    if (!c.visible) continue;
+    const t = senalar(c);
+    laser.scale.z = t.d ?? 3;
+    if (t.suelo) { diana.visible = true; diana.position.set(t.suelo.x, t.suelo.y + 0.015, t.suelo.z); }
+  }
+}
+function modoGafas(si) {
+  for (const { laser } of mandos) laser.visible = si;
+  if (!si) diana.visible = false;
+  grupoMuebles.traverse(o => { if (o.userData.simple) { o.visible = !si; o.userData.simple.visible = si; } });
+  sombras();
+}
+renderer.xr.addEventListener('sessionstart', () => { colocar = true; cabeza = null; foto.style.display = 'none'; modoGafas(true); });
+renderer.xr.addEventListener('sessionend', () => {
+  cuerpo.position.set(0, 0, 0); cuerpo.rotation.set(0, 0, 0); camara.scale.set(1, 1, 1);
+  if (!libre(yo.x, yo.y)) { yo.x = 3.1; yo.y = 5.1; }
+  yo.pitch = -0.08; firma = ''; modoGafas(false); medir();
+});
+$('bGafas').onclick = async () => {
+  if (renderer.xr.isPresenting) return renderer.xr.getSession().end();
+  try {
+    const sesion = navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+    parar(); if (midiendo) medirModo(false); cambiarModo('paseo');
+    renderer.xr.setReferenceSpaceType('local-floor');
+    await renderer.xr.setSession(await sesion);
+  } catch (e) { alert('No se ha podido abrir la realidad virtual: ' + e.message); }
+};
+if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(si => { $('bGafas').hidden = !si; }).catch(() => {});
+
 // ---- bucle ----
 function medir() {
+  if (renderer.xr.isPresenting) return;
   const w = lienzo.clientWidth, h = lienzo.clientHeight;
   renderer.setPixelRatio(modo === 'paseo' ? Math.min(devicePixelRatio * 1.4, tactil ? 2.4 : 2.5) : Math.min(devicePixelRatio, 2));
   renderer.setSize(w, h, false); camara.aspect = w / h;
@@ -1674,11 +1771,13 @@ function medir() {
 }
 addEventListener('resize', medir);
 let t0 = performance.now();
-function cuadro(t) {
+function cuadro(t, frame) {
   const real = Math.min(0.25, (t - t0) / 1000), dt = Math.min(0.05, real); t0 = t;
   const k = (...c) => c.some(x => teclas.has(x)) ? 1 : 0;
   if (visita) avanzarVisita(real);
-  if (modo === 'paseo') {
+  const enGafas = renderer.xr.isPresenting;
+  if (enGafas) cuadroGafas(dt, frame);
+  else if (modo === 'paseo') {
     const av = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown') - joy.y;
     const lat = k('KeyD') - k('KeyA') + joy.x;
     yo.yaw += (k('ArrowLeft', 'KeyQ') - k('ArrowRight', 'KeyE')) * 1.8 * dt;
@@ -1695,12 +1794,10 @@ function cuadro(t) {
     const falta = (p.abre ? p.abierta : p.cerrada) - p.g.rotation.y;
     if (Math.abs(falta) > 0.002) { p.g.rotation.y += falta * Math.min(1, dt * 7); sombras(); }
   }
-  pintar(dt);
-  colocarCotas();
-  pintarMini();
-  requestAnimationFrame(cuadro);
+  if (enGafas) renderer.render(escena, camara);
+  else { pintar(dt); colocarCotas(); pintarMini(); }
 }
-rehacer(); cambiarModo('maqueta'); medir(); requestAnimationFrame(cuadro);
+rehacer(); cambiarModo('maqueta'); medir(); renderer.setAnimationLoop(cuadro);
 })();
 </script>
 </body>
